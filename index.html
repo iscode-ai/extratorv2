@@ -890,11 +890,22 @@ function renderTable() {
         ${l.rating ? `<span class="stars">★</span><strong style="color:var(--text)">${l.rating}</strong> <span class="rev-count">(${l.reviews ? Number(l.reviews).toLocaleString('pt-BR') : 0})</span>` : '<span style="color:var(--muted2)">—</span>'}
       </td>
       <td style="color:var(--muted2);font-size:12px;">${l.reviews ? Number(l.reviews).toLocaleString('pt-BR') : '—'}</td>
-      <td class="phone">
-        ${l.phone
-          ? `${esc(l.phone)}<button class="copy-btn" data-copy="${esc(l.phone)}" data-msg="Telefone copiado!" title="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>`
-          : '<span style="color:var(--muted2)">—</span>'}
-      </td>
+    <td class="phone">
+  ${l.phone
+    ? (() => {
+        const raw = l.phone.replace(/[^\d+]/g, '').replace(/^\++/, '');
+        const waNum = raw.startsWith('55') ? raw : '55' + raw;
+        const waUrl = 'https://wa.me/' + waNum;
+        return `<a href="${esc(waUrl)}" target="_blank" rel="noopener" 
+                   title="Abrir no WhatsApp"
+                   style="color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                  <!-- ícone WhatsApp SVG -->
+                  ${esc(l.phone)}
+                </a>
+                <button class="copy-btn" ...>`;
+      })()
+    : '<span style="color:var(--muted2)">—</span>'}
+</td>
       <td>
         ${l.website
           ? `<a href="${esc(l.website)}" target="_blank" rel="noopener" title="${esc(l.website)}">${shortUrl(l.website)}</a>`
